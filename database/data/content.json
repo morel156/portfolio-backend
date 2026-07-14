@@ -1,0 +1,586 @@
+{
+  "settings": {
+    "navbar": {
+      "brand": "GUELLY Morel",
+      "logoInitials": "GM",
+      "phone": "+229 0150387702",
+      "phoneHref": "tel:+22901503877702",
+      "cta": { "label": "Discutons", "href": "contact" },
+      "links": [
+        { "label": "Accueil", "href": "/" },
+        { "label": "À propos", "href": "/about" },
+        { "label": "Services", "href": "/services" },
+        { "label": "Projets", "href": "/projets" },
+        { "label": "Contact", "href": "/contact" }
+      ]
+    },
+    "hero": {
+      "headlineLine1": "Je conçois des",
+      "headlineLine2": "produits web",
+      "headlineAccent": "qui durent.",
+      "subtitle": "Je suis développeur Full Stack, spécialisé en applications web modernes et en évolution vers la Data Engineering et les systèmes intelligents.",
+      "ctaPrimary": { "label": "Explorer mes projets", "href": "#projets" },
+      "ctaSecondary": { "label": "Discutons de votre projet", "href": "contact" },
+      "stats": [
+        { "n": "1+", "l": "Ans d'exp." },
+        { "n": "30+", "l": "Projets" },
+        { "n": "10+", "l": "Clients" }
+      ],
+      "badgeTop": { "number": "1+", "label": "Ans d'exp." },
+      "badgeBottom": { "number": "30+", "label": "Projets" }
+    },
+    "trust": [
+      { "title": "Expert Certifié", "sub": "Laravel & React", "icon": "FiAward" },
+      { "title": "Qualité Garantie", "sub": "Code propre & testé", "icon": "FiShield" },
+      { "title": "Certifications", "sub": "Web", "icon": "FiStar" },
+      { "title": "Livraison Rapide", "sub": "Respect des délais", "icon": "FiClock" }
+    ],
+    "about": {
+      "eyebrow": "À Propos",
+      "headline": "Le détail change complètement l'expérience.",
+      "body": "Je suis GUELLY Morel Hectore Ramanou, développeur full stack basé à Cotonou. Je conçois des applications modernes où l'interface, l'architecture et l'expérience travaillent ensemble. Mon approche combine développement produit, systèmes scalables et attention portée aux détails, avec une évolution progressive vers la Data et les systèmes intelligents.",
+      "ctaLabel": "En savoir plus",
+      "ctaHref": "about",
+      "phone": "+229 0150387702",
+      "phoneLabel": "Appelez-moi",
+      "badgeNumber": "1+",
+      "badgeLabel": "Ans d'expérience",
+      "fullName": "GUELLY Morel Hectore Ramanou",
+      "role": "Full Stack Developer",
+      "location": "Cotonou, Bénin",
+      "cvHref": "/cv.pdf",
+      "heroTitle1": "Je suis Morel.",
+      "heroTitle2": "Développeur, penseur,",
+      "heroTitle3": "constructeur.",
+      "heroSubtitle": "Je ne suis pas entré dans le développement par hasard. J'y suis entré parce que j'ai réalisé qu'on pouvait construire des choses qui comptent avec une machine, une connexion, et assez d'obstination.",
+      "heroQuote": "Le code, c'est ma façon de rendre les idées réelles.",
+      "storyHeadline": "Tout a commencé par une curiosité simple.",
+      "storyParagraphs": [
+        "En 2023, j'ai ouvert mon premier éditeur de code avec une seule question en tête : comment est-ce qu'on construit des choses sur internet ? Cette curiosité m'a amené à passer des nuits sur des tutoriels, des forums, des erreurs incompréhensibles et à ne jamais vraiment vouloir m'arrêter.",
+        "Je suis autodidacte dans l'âme. Pas parce que je n'avais pas accès à la formation mais parce que j'ai compris très vite que la vraie compréhension vient quand on construit quelque chose de réel. Alors j'ai construit. Des projets cassés, des projets qui tenaient debout, puis des projets dont je suis fier.",
+        "Aujourd'hui, avec plus d'un an d'expérience active en développement full stack, je travaille sur des applications modernes avec Laravel et React. Et je prépare ma prochaine grande étape : le Data Engineering et les systèmes intelligents."
+      ],
+      "storyHighlightQuote": "La différence entre un bon développeur et un excellent développeur, c'est que l'excellent ne cesse jamais d'apprendre  même quand ça ne fait pas partie du brief.",
+      "storyHighlightAuthor": "GUELLY Morel H. R.",
+      "philosophyHeadline": "Je ne construis pas des interfaces. Je construis des expériences.",
+      "philosophySubtitle": "Il y a une différence entre du code qui fonctionne et du code qui dure. Entre une interface qui affiche et une interface qui communique. C'est cette différence qui m'obsède.",
+      "philosophyPoints": [
+        { "title": "Chaque ligne a un rôle", "desc": "Je n'écris pas de code pour remplir un fichier. Chaque décision technique répond à un besoin réel de l'utilisateur, du système, ou de l'équipe qui maintiendra le projet.", "icon": "FiTarget" },
+        { "title": "Penser système, pas fonctionnalité", "desc": "Avant d'écrire une ligne, je pense à comment cette fonctionnalité s'intègre dans l'ensemble. Un bon produit est cohérent, pas juste fonctionnel.", "icon": "FiLayers" },
+        { "title": "L'utilisateur d'abord, toujours", "desc": "La meilleure architecture du monde ne vaut rien si l'expérience utilisateur est confuse. Je conçois pour les humains, pas pour les machines.", "icon": "FiUsers" },
+        { "title": "Le code propre est un acte de respect", "desc": "Respect pour moi-même, pour les autres développeurs, pour le projet. Un code lisible est un code maintenable et un code maintenable, c'est un projet qui vit.", "icon": "FiCode" }
+      ],
+      "dataHeadline": "Parce que le code qui ne comprend pas la donnée est un outil à moitié aveugle.",
+      "dataBody": [
+        "En travaillant sur des projets full stack, j'ai réalisé quelque chose : les meilleures décisions produit ne viennent pas de l'intuition, elles viennent des données. Et les développeurs qui comprennent à la fois le code et la donnée ont un avantage considérable.",
+        "C'est pour ça que je suis en transition active vers le Data Engineering. Pas pour quitter le développement web, mais pour l'enrichir. Je veux être capable de construire un système de bout en bout : de l'interface utilisateur au pipeline de données, en passant par les insights.",
+        "Python, Pandas, SQL avancé, pipelines ETL, infrastructure cloud, ce sont mes prochains terrains de jeu. Avec le même niveau d'obsession que quand j'ai appris à faire du développement full stack."
+      ],
+      "dataRoadmap": [
+        { "done": true, "label": "Python (bases solides)" },
+        { "done": false, "label": "Pandas & manipulation de données" },
+        { "done": false, "label": "SQL avancé & optimisation" },
+        { "done": false, "label": "AWS Cloud Practitioner" },
+        { "done": false, "label": "Pipelines ETL & Airflow" },
+        { "done": false, "label": "Machine Learning appliqué" }
+      ],
+      "personalityHeadline": "Un développeur, c'est aussi un être humain avec des idées.",
+      "personalityCards": [
+        { "title": "Je lis pour penser mieux", "desc": "Articles techniques, essais sur les systèmes, livres sur la product strategy. Je crois que les meilleurs développeurs sont aussi des personnes curieuses du monde.", "icon": "FiBookOpen" },
+        { "title": "Je communique, pas juste je code", "desc": "Un projet bien livré commence par une relation claire. J'aime expliquer mes choix, écouter les contraintes, et trouver des solutions ensemble, pas juste exécuter.", "icon": "FiMessageCircle" },
+        { "title": "L'obsession des détails", "desc": "Un padding mal aligné, une animation trop lente, un message d'erreur flou. Ces détails me dérangent. Parce que ce sont eux que l'utilisateur ressent, même sans le savoir.", "icon": "FiZap" },
+        { "title": "Fier de venir de Cotonou", "desc": "Construire des produits tech depuis Cotonou, Bénin, avec les mêmes standards que n'importe où dans le monde, c'est ma façon de prouver que l'origine ne détermine pas le niveau.", "icon": "FiHeart" }
+      ],
+      "timeline": [
+        { "year": "2023", "event": "Premier éditeur de code. Premier \"Hello World\".", "done": true },
+        { "year": "2025", "event": "Premiers projets Laravel. Premières APIs. Premiers clients.", "done": true },
+        { "year": "2026", "event": "Full stack autonome. Freelance. Transition Data amorcée.", "done": true, "current": true },
+        { "year": "2027+", "event": "Data Engineering, cloud, systèmes intelligents.", "done": false }
+      ],
+      "stats": [
+        { "n": 1, "s": "+", "l": "An d'exp. active" },
+        { "n": 15, "s": "+", "l": "Projets construits" },
+        { "n": 5, "s": "+", "l": "Clients accompagnés" },
+        { "n": 1000, "s": "+", "l": "heures de pratique" }
+      ],
+      "watchItems": [
+        { "label": "Blogs techniques", "val": "Laravel News, Vercel Blog, Towards Data Science" },
+        { "label": "Podcasts", "val": "Developer Tea, Syntax.fm, DataFramed" },
+        { "label": "Livres en cours", "val": "Clean Code — R. Martin · The Pragmatic Programmer" },
+        { "label": "Outils explorés", "val": "Cursor AI, LangChain, n8n, Supabase" },
+        { "label": "Communautés", "val": "GitHub, Dev.to, Discord Laravel France" }
+      ]
+    },
+    "contact": {
+      "email": "guellymorelhectoreramanou@gmail.com",
+      "phone": "+229 0150387702",
+      "phoneHref": "tel:+22901503877702",
+      "address": "Cotonou, Bénin",
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Cotonou%2C+B%C3%A9nin",
+      "heroTitle": "Parlons de votre idée.",
+      "heroSubtitle": "Je suis disponible pour discuter de vos projets ambitieux, vos défis techniques ou simplement explorer comment nous pouvons créer quelque chose d'exceptionnel ensemble.",
+      "methods": [
+        { "title": "Email", "value": "guellymorelhectoreramanou@gmail.com", "action": "mailto:guellymorelhectoreramanou@gmail.com", "time": "Réponse en 24h", "desc": "Pour les demandes détaillées et les projets précis.", "icon": "FiMail" },
+        { "title": "Téléphone / WhatsApp", "value": "+229 0150387702", "action": "tel:+22901503877702", "time": "Appel immédiat", "desc": "Pour discuter rapidement et vous présenter mon approche.", "icon": "FiPhone" },
+        { "title": "Message", "value": "Formulaire ci-dessous", "action": "contact-form", "time": "Réponse en 12-24h", "desc": "Parfait pour expliquer votre projet en détail.", "icon": "FiMessageSquare" }
+      ],
+      "whyReachOut": [
+        { "title": "Clarification de votre vision", "desc": "Vous avez une idée floue ? Je peux vous aider à la structurer et à trouver la meilleure approche technique.", "icon": "FiLayout" },
+        { "title": "Audit technique ou conseil", "desc": "Votre application traîne ? Je peux auditer votre code, identifier les goulots et proposer des solutions.", "icon": "FiBarChart2" },
+        { "title": "Mentoring & formation", "desc": "Vous voulez monter en compétence sur Laravel, React ou Next.js ? Je peux vous guider.", "icon": "FiHeadphones" },
+        { "title": "Automatisation & IA", "desc": "Vous sentez que vos processus sont trop manuels ? Parlons d'automatisation et d'agents IA.", "icon": "RiRobot2Line" },
+        { "title": "Partenariat long terme", "desc": "Cherchez un développeur qui comprend votre business ? Je peux être votre CTO virtuel.", "icon": "FiArrowRight" },
+        { "title": "Quick wins & prototypes", "desc": "Besoin de valider une idée vite ? Je construis des prototypes fonctionnels en quelques jours.", "icon": "FiZap" }
+      ],
+      "reassurance": ["Consultation gratuite", "Réponse sous 24h", "Sans engagement"]
+    },
+    "footer": {
+      "brand": "GUELLY Morel",
+      "tagline": "Développeur Full Stack en transition vers le Data Engineering. Code propre, livraison rapide, impact mesurable.",
+      "contact": [
+        { "val": "+229 0150387702", "href": "tel:+2290150387702", "icon": "FiPhone" },
+        { "val": "guellymorelhectoreramanou@gmail.com", "href": "mailto:guellymorelhectoreramanou@gmail.com", "icon": "FiMail" },
+        { "val": "Cotonou, Bénin", "href": "https://www.google.com/maps/search/?api=1&query=Cotonou%2C+B%C3%A9nin", "icon": "FiMapPin" }
+      ],
+      "links": [
+        { "label": "Accueil", "href": "/" },
+        { "label": "À Propos", "href": "/about" },
+        { "label": "Projets", "href": "/projets" },
+        { "label": "Services", "href": "/services" },
+        { "label": "Blog", "href": "/blog" },
+        { "label": "Contact", "href": "/contact" }
+      ],
+      "services": [
+        { "label": "Développement Web", "href": "/services#developpement-full-stack" },
+        { "label": "Data Engineering", "href": "/services#transition-data-automatisation" },
+        { "label": "UI/UX Design", "href": "/services#ux-moderne" },
+        { "label": "DevOps", "href": "/services#performance-durabilite" },
+        { "label": "Formation", "href": "/contact" }
+      ],
+      "newsletterTitle": "Newsletter",
+      "newsletterDesc": "Des insights concrets sur le développement full-stack, les architectures modernes et l'IA appliquée au code.",
+      "newsletterPlaceholder": "Votre email...",
+      "copyright": "© {year} GUELLY Morel. Tous droits réservés.",
+      "builtWith": "Conçu avec Next.js 14 · Laravel 11 · Tailwind CSS"
+    },
+    "social": {
+      "github": "https://github.com/moreltech",
+      "linkedin": "",
+      "twitter": ""
+    },
+    "seo": {
+      "title": "GUELLY Morel — Développeur Full Stack",
+      "description": "Développeur Full Stack en transition vers le Data Engineering. Code propre, livraison rapide, impact mesurable."
+    }
+  },
+  "projects": [
+    {
+      "slug": "stabilit-evaluation-stabilite",
+      "title": "StabilIT — Évaluation de Stabilité Digitale",
+      "description": "Plateforme d'évaluation des risques digitaux avec IA et scoring automatisé.",
+      "problem": "Les projets digitaux échouent faute de visibilité sur leur stabilité future. Il fallait une plateforme pour évaluer les risques et proposer des solutions.",
+      "solution": "Plateforme SaaS complète avec système de scoring bidimensionnel, API AI (Groq LLaMA), recommandations automatisées et dashboard analytique.",
+      "impact": "Thèse défendue avec succès. Utilisée pour auditer 15+ projets en phase pilote.",
+      "technologies": ["Laravel 11", "React", "MySQL", "Groq API", "Tailwind CSS"],
+      "demo_url": "",
+      "github_url": "https://github.com/moreltech/stabilit",
+      "featured": true,
+      "order": 0,
+      "category": "Full Stack / IA",
+      "year": 2024,
+      "stats": { "risks": "87%", "accuracy": "92%", "users": "15+" }
+    },
+    {
+      "slug": "kocom-ecommerce",
+      "title": "Ko'com — Refonte Site E-Commerce",
+      "description": "E-commerce premium WordPress avec optimisation SEO et Core Web Vitals.",
+      "problem": "Site WordPress lent, mal référencé, avec une navigation confuse. Perte de 40% des conversions mobile.",
+      "solution": "Refonte complète du thème, optimisation des Core Web Vitals, restructuration SEO technique, implémentation d'une UX moderne.",
+      "impact": "Amélioration de 65% des performances. Augmentation de 35% du taux de conversion. +80% en trafic organique.",
+      "technologies": ["WordPress", "WooCommerce", "PHP", "JavaScript", "Tailwind"],
+      "demo_url": "https://kocom.bj",
+      "github_url": "",
+      "featured": true,
+      "order": 1,
+      "category": "WordPress / WooCommerce",
+      "year": 2024,
+      "stats": { "conversions": "+35%", "performance": "65%", "traffic": "+80%" }
+    },
+    {
+      "slug": "crm-immobilier",
+      "title": "CRM Immobilier — Solution SaaS",
+      "description": "SaaS de gestion immobilière avec CRM, pipeline et documents automatisés.",
+      "problem": "Les agents immobiliers perdaient 60% de leur temps sur de la gestion manuelle. Zéro suivi client, zéro pipeline.",
+      "solution": "Application SaaS end-to-end avec gestion des biens, suivi des clients, pipeline de ventes, documents automatisés et dashboards analytiques.",
+      "impact": "Gain de temps de 60% sur la gestion. 3 agences utilisant la plateforme activement.",
+      "technologies": ["Next.js 14", "Laravel 11", "MySQL", "TypeScript", "Tailwind CSS"],
+      "demo_url": "",
+      "github_url": "https://github.com/moreltech/crm-immobilier",
+      "featured": true,
+      "order": 2,
+      "category": "Full Stack SaaS",
+      "year": 2024,
+      "stats": { "timeSaved": "60%", "agencies": "3", "documents": "Auto" }
+    },
+    {
+      "slug": "dashboard-analytics",
+      "title": "Dashboard Analytics — Data Visualization",
+      "description": "Plateforme de visualisation données avec intégrations et alertes temps réel.",
+      "problem": "Données métier dispersées dans Excel et Google Sheets. Aucune visibilité en temps réel. Décisions basées sur de vieilles données.",
+      "solution": "Dashboard centralisé avec intégration des données, visualisations interactives, alertes automatiques et rapports programmés.",
+      "impact": "Décisions 3x plus rapides. Insights en temps réel. ROI identifié en 2 semaines.",
+      "technologies": ["Next.js", "Python", "FastAPI", "PostgreSQL", "Chart.js"],
+      "demo_url": "",
+      "github_url": "",
+      "featured": false,
+      "order": 3,
+      "category": "Data Engineering",
+      "year": 2024,
+      "stats": { "speed": "3x", "insights": "Temps réel", "roi": "2 semaines" }
+    },
+    {
+      "slug": "api-marketplace",
+      "title": "API REST Marketplace",
+      "description": "API REST ultra-performante pour marketplace avec paiements et webhooks.",
+      "problem": "Besoin d'une API robuste et sécurisée pour supporter une marketplace avec paiements, notifications et webhooks complexes.",
+      "solution": "API REST Laravel avec Sanctum, gestion des paiements Stripe, système de webhooks, queues asynchrones et monitoring avec Sentry.",
+      "impact": "100% uptime sur 6 mois. +500K requêtes/jour. Response time <100ms.",
+      "technologies": ["Laravel 11", "Sanctum", "Stripe", "Redis", "Docker"],
+      "demo_url": "",
+      "github_url": "https://github.com/moreltech/marketplace-api",
+      "featured": false,
+      "order": 4,
+      "category": "Backend / Microservices",
+      "year": 2023,
+      "stats": { "uptime": "100%", "requests": "500K/day", "latency": "<100ms" }
+    },
+    {
+      "slug": "ml-prediction",
+      "title": "Prédiction ML — Market Forecasting",
+      "description": "Modèles ML de prédiction de tendances avec pipeline ETL automatisé.",
+      "problem": "Prédire les tendances marché avec précision pour optimiser l'inventaire et les prix.",
+      "solution": "Modèles ML (Scikit-learn, XGBoost) entraînés sur 2 ans de données. Pipeline ETL automatisé, réentraînement hebdo, API de prédictions.",
+      "impact": "Précision de 87% sur 30 jours. Gain d'optimisation d'inventaire: 22%.",
+      "technologies": ["Python", "Scikit-learn", "XGBoost", "Pandas", "PostgreSQL"],
+      "demo_url": "",
+      "github_url": "https://github.com/moreltech/market-ml",
+      "featured": false,
+      "order": 5,
+      "category": "Data Engineering / AI",
+      "year": 2024,
+      "stats": { "accuracy": "87%", "optimization": "+22%", "retraining": "Weekly" }
+    }
+  ],
+  "services": [
+    {
+      "title": "Développement Full Stack",
+      "description": "Conception et développement d'applications web complètes, de la base de données à l'interface utilisateur. Architecture solide, code propre, livraison rapide.",
+      "icon": "FiCode",
+      "order": 0,
+      "slug": "developpement-full-stack",
+      "technologies": ["Laravel 11", "Next.js 14", "React", "TypeScript", "MySQL"],
+      "gain": "Un produit fonctionnel, scalable et maintenable, prêt pour la production."
+    },
+    {
+      "title": "Applications Laravel + React",
+      "description": "Développement d'applications SaaS, CRM, e-commerce et systèmes métier avec Laravel en backend et React/Next.js en frontend. L'alliance parfaite entre robustesse et modernité.",
+      "icon": "SiLaravel",
+      "order": 1,
+      "slug": "applications-laravel-react",
+      "technologies": ["Laravel", "Sanctum", "API REST", "React", "Tailwind"],
+      "gain": "Une application métier sur mesure, sécurisée, avec une UX moderne qui plaît à vos utilisateurs."
+    },
+    {
+      "title": "Dashboards & Systèmes Métiers",
+      "description": "Tableaux de bord analytiques, outils de gestion interne, interfaces d'administration complexes. Des systèmes pensés pour des équipes réelles avec des besoins réels.",
+      "icon": "FiBarChart2",
+      "order": 2,
+      "slug": "dashboards-systemes-metiers",
+      "technologies": ["Next.js", "Charts", "Laravel", "MySQL", "TypeScript"],
+      "gain": "Des décisions plus rapides, une visibilité sur vos données, un outil que votre équipe utilise vraiment."
+    },
+    {
+      "title": "APIs REST & Backend Robuste",
+      "description": "Conception d'APIs RESTful performantes, sécurisées et documentées. Gestion d'authentification, permissions, webhooks et intégrations tierces.",
+      "icon": "FiServer",
+      "order": 3,
+      "slug": "apis-rest-backend-robuste",
+      "technologies": ["Laravel", "Node.js", "JWT", "Sanctum", "Docker"],
+      "gain": "Un backend fiable sur lequel votre frontend et vos partenaires peuvent compter à 100%."
+    },
+    {
+      "title": "WordPress Expert",
+      "description": "Sites vitrine, blogs premium et boutiques WooCommerce performants. Thèmes custom, plugins sur mesure, SEO technique et Core Web Vitals optimisés.",
+      "icon": "SiWordpress",
+      "order": 4,
+      "slug": "wordpress-expert",
+      "technologies": ["WordPress", "WooCommerce", "PHP", "SEO", "Performance"],
+      "gain": "Un site WordPress rapide, bien référencé, avec une expérience premium, bien au-dessus du template générique."
+    },
+    {
+      "title": "Transition Data & Automatisation",
+      "description": "Automatisation, scripts métiers et premiers workflows orientés data avec Python.",
+      "icon": "FiDatabase",
+      "order": 5,
+      "slug": "transition-data-automatisation",
+      "technologies": ["Python", "SQL", "Pandas", "FastAPI", "AWS"],
+      "gain": "Des processus automatisés, des données exploitables, et un partenaire qui comprend l'enjeu business derrière."
+    }
+  ],
+  "skills": [
+    { "name": "Next.js", "category": "Frontend", "proficiency": 100, "order": 0 },
+    { "name": "React", "category": "Frontend", "proficiency": 100, "order": 1 },
+    { "name": "Tailwind", "category": "Frontend", "proficiency": 100, "order": 2 },
+    { "name": "TypeScript", "category": "Frontend", "proficiency": 100, "order": 3 },
+    { "name": "Laravel", "category": "Backend", "proficiency": 100, "order": 4 },
+    { "name": "Node.js", "category": "Backend", "proficiency": 100, "order": 5 },
+    { "name": "MySQL", "category": "Backend", "proficiency": 100, "order": 6 },
+    { "name": "Docker", "category": "Backend", "proficiency": 100, "order": 7 },
+    { "name": "Python", "category": "Data Journey ( à venir )", "proficiency": 100, "order": 8 },
+    { "name": "Pandas", "category": "Data Journey ( à venir )", "proficiency": 100, "order": 9 },
+    { "name": "SQL", "category": "Data Journey ( à venir )", "proficiency": 100, "order": 10 },
+    { "name": "ML", "category": "Data Journey ( à venir )", "proficiency": 100, "order": 11 },
+    { "name": "WordPress", "category": "CMS", "proficiency": 90, "order": 12 },
+    { "name": "Git", "category": "Outil", "proficiency": 90, "order": 13 },
+    { "name": "Figma", "category": "Design", "proficiency": 80, "order": 14 }
+  ],
+  "testimonials": [
+    {
+      "author_name": "Prénom Nom",
+      "author_role": "CEO · Entreprise",
+      "content": "Morel a livré notre plateforme dans les délais, avec un code propre et une vraie réflexion produit. Un partenaire fiable du début à la fin.",
+      "rating": 5
+    },
+    {
+      "author_name": "Prénom Nom",
+      "author_role": "CTO · Startup",
+      "content": "Il ne se contente pas d'exécuter : il propose, il questionne, il améliore. Notre application est bien plus solide grâce à lui.",
+      "rating": 5
+    },
+    {
+      "author_name": "Prénom Nom",
+      "author_role": "Fondatrice · Agence",
+      "content": "Communication claire, respect des engagements et résultat au rendez-vous. Je le recommande sans la moindre hésitation.",
+      "rating": 5
+    }
+  ],
+  "experiences": [
+    {
+      "company": "Stagiaires / Ekla Solutions",
+      "position": "Développeur Full Stack",
+      "description": "Conception et développement d'applications web complètes pour des clients locaux et internationaux. Architecture Laravel + React/Next.js, APIs REST robustes, déploiement Vercel et Railway. Accompagnement des clients de la définition du besoin jusqu'à la mise en production.",
+      "location": "Cotonou, Bénin",
+      "start_date": "2026-01-01",
+      "end_date": null,
+      "current": true,
+      "period": "2026 — Présent",
+      "tags": ["Laravel", "React", "Next.js", "MySQL", "REST API", "Wordpress"]
+    },
+    {
+      "company": "Autoformation en ligne",
+      "position": "Développeur Web, Projets personnels",
+      "description": "Développement de projets personnels ambitieux pour solidifier les compétences : e-commerce multi-vendor avec panel admin Filament, CRM immobilier complet, dashboard analytics. Plusieurs centaines d'heures de pratique réelle sur des cas concrets.",
+      "location": "Cotonou, Bénin",
+      "start_date": "2023-01-01",
+      "end_date": "2026-01-01",
+      "current": false,
+      "period": "2023 — 2026",
+      "tags": ["PHP", "Laravel", "React", "API REST", "MySQL"]
+    },
+    {
+      "company": "ESCAE-Bénin",
+      "position": "Étudiant en formation informatique",
+      "description": "Point de départ : HTML, CSS, JavaScript. Découverte de PHP puis de Laravel. Premiers projets fonctionnels, premières erreurs incompréhensibles, première fois que quelque chose marchait et que j'ai compris pourquoi. C'est ici que tout a commencé.",
+      "location": "Bénin",
+      "start_date": "2023-01-01",
+      "end_date": "2026-01-01",
+      "current": false,
+      "period": "2023 — 2026",
+      "tags": ["HTML", "CSS", "JavaScript", "PHP"]
+    }
+  ],
+  "formations": [
+    {
+      "title": "Licence en Informatique",
+      "institution": "ESCAE-Bénin",
+      "field_of_study": "Informatique",
+      "year": 2026,
+      "description": "Formation académique en informatique. Fondations solides en algorithmique, structures de données, génie logiciel et réseaux.",
+      "badge": "Terminé"
+    },
+    {
+      "title": "Certification Laravel & PHP",
+      "institution": "Autoformation en ligne",
+      "field_of_study": "Laravel & PHP",
+      "year": 2025,
+      "description": "Maîtrise approfondie du framework Laravel : API REST, authentification Sanctum, Filament admin, architecture MVC avancée, tests.",
+      "badge": "Certifié"
+    },
+    {
+      "title": "Data Engineering — Python & SQL",
+      "institution": "à venir",
+      "field_of_study": "Data Engineering",
+      "year": 2027,
+      "description": "Pipelines ETL, manipulation de données avec Pandas, visualisation, bases de Machine Learning appliqué. Formation continue en parallèle des projets clients.",
+      "badge": "à venir"
+    }
+  ],
+  "blog": [
+    {
+      "slug": "pipelines-etl-python-pandas",
+      "title": "Les bases des pipelines ETL avec Python et Pandas",
+      "excerpt": "Découvrez comment construire des pipelines ETL robustes et scalables avec Python. Guide complet du Extract au Load.",
+      "content": "Lorem ipsum dolor sit amet...",
+      "category": "data",
+      "tags": ["Python", "Pandas", "Data Engineering", "ETL"],
+      "reading_time": 8,
+      "date": "15 Jan 2025",
+      "author": "Morel GUELLY",
+      "featured": true,
+      "views": 1240
+    },
+    {
+      "slug": "api-rest-laravel-11-sanctum",
+      "title": "API REST robuste avec Laravel 11 et Sanctum",
+      "excerpt": "Construisez une API REST production-ready avec Laravel 11. Authentification sécurisée, validation et gestion des erreurs.",
+      "content": "Lorem ipsum dolor sit amet...",
+      "category": "laravel",
+      "tags": ["Laravel", "API", "PHP", "Sanctum"],
+      "reading_time": 12,
+      "date": "3 Jan 2025",
+      "author": "Morel GUELLY",
+      "featured": true,
+      "views": 2156
+    },
+    {
+      "slug": "nextjs-14-app-router-migration",
+      "title": "App Router Next.js 14 : migration et bonnes pratiques",
+      "excerpt": "Migrez votre projet Next.js vers l'App Router avec confiance. Bonnes pratiques et patterns modernes expliqués.",
+      "content": "Lorem ipsum dolor sit amet...",
+      "category": "react",
+      "tags": ["Next.js", "React", "JavaScript", "App Router"],
+      "reading_time": 10,
+      "date": "20 Déc 2024",
+      "author": "Morel GUELLY",
+      "featured": true,
+      "views": 1890
+    },
+    {
+      "slug": "seo-technique-core-web-vitals",
+      "title": "Optimisation SEO technique pour les Core Web Vitals",
+      "excerpt": "Comment optimiser vos Core Web Vitals et améliorer votre SEO technique. Métriques, outils et stratégies.",
+      "content": "Lorem ipsum dolor sit amet...",
+      "category": "full-stack",
+      "tags": ["SEO", "Performance", "Web Vitals", "Optimisation"],
+      "reading_time": 11,
+      "date": "15 Déc 2024",
+      "author": "Morel GUELLY",
+      "featured": false,
+      "views": 1450
+    },
+    {
+      "slug": "docker-developpeurs-production",
+      "title": "Docker pour développeurs : du développement à la production",
+      "excerpt": "Guide pratique Docker. Containers, images, compose et déploiement en production expliqués simplement.",
+      "content": "Lorem ipsum dolor sit amet...",
+      "category": "devops",
+      "tags": ["Docker", "DevOps", "Containers", "Production"],
+      "reading_time": 15,
+      "date": "8 Déc 2024",
+      "author": "Morel GUELLY",
+      "featured": false,
+      "views": 2001
+    },
+    {
+      "slug": "react-hooks-usecontext-usereducer",
+      "title": "React Hooks avancés : useContext et useReducer",
+      "excerpt": "Maîtrisez les hooks avancés de React. Gestion d'état globale et patterns réutilisables avec useContext et useReducer.",
+      "content": "Lorem ipsum dolor sit amet...",
+      "category": "react",
+      "tags": ["React", "Hooks", "State Management", "JavaScript"],
+      "reading_time": 9,
+      "date": "1 Déc 2024",
+      "author": "Morel GUELLY",
+      "featured": false,
+      "views": 1678
+    },
+    {
+      "slug": "design-patterns-laravel",
+      "title": "Design Patterns Laravel : Repository et Service Locator",
+      "excerpt": "Apprenez les design patterns essentiels en Laravel. Repository pattern, Service Locator et architecture propre.",
+      "content": "Lorem ipsum dolor sit amet...",
+      "category": "laravel",
+      "tags": ["Laravel", "Design Patterns", "Architecture", "PHP"],
+      "reading_time": 13,
+      "date": "25 Nov 2024",
+      "author": "Morel GUELLY",
+      "featured": false,
+      "views": 1234
+    },
+    {
+      "slug": "machine-learning-scikit-learn",
+      "title": "Machine Learning avec Scikit-learn : premiers pas",
+      "excerpt": "Introduction au Machine Learning avec Python et Scikit-learn. Classification, régression et évaluation de modèles.",
+      "content": "Lorem ipsum dolor sit amet...",
+      "category": "data",
+      "tags": ["Python", "Scikit-learn", "Machine Learning", "Data Science"],
+      "reading_time": 14,
+      "date": "18 Nov 2024",
+      "author": "Morel GUELLY",
+      "featured": false,
+      "views": 1567
+    },
+    {
+      "slug": "tailwind-css-utility-first",
+      "title": "Tailwind CSS : du utility-first à la architecture CSS propre",
+      "excerpt": "Maîtrisez Tailwind CSS. De la syntaxe utility-first à l'organisation d'une architecture CSS maintenable et scalable.",
+      "content": "Lorem ipsum dolor sit amet...",
+      "category": "ui-ux",
+      "tags": ["Tailwind", "CSS", "UI Design", "Frontend"],
+      "reading_time": 7,
+      "date": "10 Nov 2024",
+      "author": "Morel GUELLY",
+      "featured": false,
+      "views": 2345
+    },
+    {
+      "slug": "database-optimization-sql",
+      "title": "Database Optimization : indexation et requêtes SQL efficaces",
+      "excerpt": "Optimisez vos bases de données. Indexation, EXPLAIN, query optimization et best practices pour la performance.",
+      "content": "Lorem ipsum dolor sit amet...",
+      "category": "devops",
+      "tags": ["SQL", "Database", "Performance", "Optimization"],
+      "reading_time": 12,
+      "date": "3 Nov 2024",
+      "author": "Morel GUELLY",
+      "featured": false,
+      "views": 1890
+    },
+    {
+      "slug": "react-composants-reutilisables",
+      "title": "Composants React réutilisables : patterns et bonnes pratiques",
+      "excerpt": "Créez des composants React vraiment réutilisables. Props, composition et patterns pour une architecture scalable.",
+      "content": "Lorem ipsum dolor sit amet...",
+      "category": "react",
+      "tags": ["React", "Components", "Architecture", "JavaScript"],
+      "reading_time": 10,
+      "date": "27 Oct 2024",
+      "author": "Morel GUELLY",
+      "featured": false,
+      "views": 1456
+    },
+    {
+      "slug": "ux-design-principles-psychologie",
+      "title": "UX Design Principles : psychologie de l'interaction utilisateur",
+      "excerpt": "Comprendre la psychologie de l'utilisateur. Principes de UX design appliqués pour créer des expériences mémorables.",
+      "content": "Lorem ipsum dolor sit amet...",
+      "category": "ui-ux",
+      "tags": ["UX Design", "Psychology", "User Experience", "Design"],
+      "reading_time": 9,
+      "date": "20 Oct 2024",
+      "author": "Morel GUELLY",
+      "featured": false,
+      "views": 1123
+    }
+  ]
+}

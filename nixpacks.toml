@@ -1,0 +1,24 @@
+# ─────────────────────────────────────────────────────────────────────────
+# Configuration de build / démarrage Railway (Nixpacks) pour Laravel + Filament.
+#
+# Nixpacks détecte PHP 8.3 via composer.json.
+#
+#  • build : installation "production" des dépendances Composer.
+#  • start : migrations + seeders NON destructifs + caches, PUIS on sert l'app.
+#            Les migrations tournent au démarrage (et non au build) car la base
+#            MySQL n'est joignable que sur le réseau privé Railway, au runtime.
+#
+# NB : PortfolioSeeder n'est PAS lancé ici (il ferait un updateOrCreate qui
+# écraserait tes éditions admin à chaque redémarrage). On le lance une seule
+# fois, à la main, après le premier déploiement — voir DEPLOIEMENT.md.
+# Les commandes de cache/lien sont tolérantes aux erreurs (|| true) pour ne
+# jamais empêcher le serveur de démarrer.
+# ─────────────────────────────────────────────────────────────────────────
+
+[phases.build]
+cmds = [
+  "composer install --no-dev --optimize-autoloader --no-interaction --prefer-dist"
+]
+
+[start]
+cmd = "php artisan migrate --force && php artisan db:seed --class=HomeSectionsSeeder --force && php artisan db:seed --class=PageSectionsSeeder --force && php artisan db:seed --class=AdminUserSeeder --force && (php artisan storage:link || true) && (php artisan config:cache || true) && (php artisan route:cache || true) && php artisan serve --host 0.0.0.0 --port $PORT"
