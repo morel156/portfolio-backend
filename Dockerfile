@@ -1,8 +1,12 @@
 # ─────────────────────────────────────────────────────────────────────────
 # Image de déploiement du backend Laravel + Filament sur Render (PostgreSQL).
 # Render construit ce Dockerfile et lance l'entrypoint (migrations + serveur).
+#
+# PHP 8.4 : le composer.lock a été généré en local sous PHP 8.4 (Herd) et
+# verrouille des paquets Symfony 8.1 qui exigent php >= 8.4.1. Une image 8.3
+# fait donc échouer `composer install`.
 # ─────────────────────────────────────────────────────────────────────────
-FROM php:8.3-cli
+FROM php:8.4-cli
 
 # Dépendances système + extensions PHP nécessaires à Laravel / Filament / PostgreSQL.
 RUN apt-get update && apt-get install -y --no-install-recommends \
