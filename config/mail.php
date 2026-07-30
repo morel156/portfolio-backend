@@ -49,6 +49,12 @@ return [
             'local_domain' => env('MAIL_EHLO_DOMAIN', parse_url((string) env('APP_URL', 'http://localhost'), PHP_URL_HOST)),
         ],
 
+        // Envoi via l'API HTTPS de Brevo (transport personnalisé, voir
+        // App\Mail\Transport\BrevoApiTransport) : Render bloque le SMTP sortant.
+        'brevo' => [
+            'transport' => 'brevo',
+        ],
+
         'ses' => [
             'transport' => 'ses',
         ],
