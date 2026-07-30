@@ -15,10 +15,16 @@ class NewBlogPostMail extends Mailable implements ShouldQueue
 {
     use Queueable, SerializesModels;
 
+    public int $tries = 3;
+
     public function __construct(
         public BlogPost $post,
         public Subscriber $subscriber,
-    ) {}
+    ) {
+        // File "database" imposée : traitée par le worker du conteneur,
+        // quelle que soit la valeur de QUEUE_CONNECTION chez l'hébergeur.
+        $this->onConnection('database');
+    }
 
     public function envelope(): Envelope
     {

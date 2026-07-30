@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Mail\ContactAdminMail;
 use App\Models\Contact;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
@@ -30,8 +31,9 @@ class ContactController extends Controller
 
             Contact::create($validated);
 
-            // Notifie l'admin par email (immédiat). N'empêche jamais l'enregistrement
-            // du message : toute erreur d'envoi est seulement journalisée.
+            // Notifie l'admin par email — mis en FILE (queue database) pour que la
+            // réponse du formulaire soit instantanée : le worker du conteneur envoie
+            // l'email en arrière-plan. N'empêche jamais l'enregistrement du message.
             $this->notifyAdmin($validated);
 
             return response()->json(['message' => 'Message envoyé avec succès'], 201);
@@ -44,7 +46,7 @@ class ContactController extends Controller
     }
 
     /**
-     * Envoie un email de notification à l'admin pour chaque nouveau message.
+     * Met en file l'email de notification admin pour chaque nouveau message.
      * Toute erreur est capturée : le message reste enregistré quoi qu'il arrive.
      */
     protected function notifyAdmin(array $data): void
@@ -55,19 +57,7 @@ class ContactController extends Controller
         }
 
         try {
-            $subject = 'Nouveau message de contact — ' . ($data['subject'] ?: $data['name']);
-            $body = "Nouveau message depuis le portfolio :\n\n"
-                . 'Nom     : ' . $data['name'] . "\n"
-                . 'Email   : ' . $data['email'] . "\n"
-                . 'Tél.    : ' . ($data['phone'] ?? '—') . "\n"
-                . 'Sujet   : ' . ($data['subject'] ?? '—') . "\n\n"
-                . "Message :\n" . $data['message'] . "\n";
-
-            Mail::raw($body, function ($mail) use ($admin, $data, $subject) {
-                $mail->to($admin)
-                    ->subject($subject)
-                    ->replyTo($data['email'], $data['name']);
-            });
+            Mail::to($admin)->queue(new ContactAdminMail($data));
         } catch (\Throwable $e) {
             Log::warning('Contact notif email failed: ' . $e->getMessage());
         }

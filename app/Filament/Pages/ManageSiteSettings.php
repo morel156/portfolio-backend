@@ -4,6 +4,7 @@ namespace App\Filament\Pages;
 
 use App\Models\Setting;
 use BackedEnum;
+use Filament\Actions\Action;
 use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\Repeater;
 use Filament\Forms\Components\Textarea;
@@ -16,6 +17,7 @@ use Filament\Pages\Page;
 use Filament\Schemas\Components\Section;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
+use Illuminate\Support\Facades\Mail;
 use UnitEnum;
 
 class ManageSiteSettings extends Page implements HasForms
@@ -567,5 +569,58 @@ class ManageSiteSettings extends Page implements HasForms
             ->body('Les changements sont visibles immédiatement sur le site.')
             ->success()
             ->send();
+    }
+
+    /**
+     * Bouton de diagnostic : envoie un email de test SYNCHRONE à l'adresse
+     * admin (MAIL_FROM_ADDRESS). Permet de vérifier en un clic que le SMTP
+     * fonctionne en production — l'erreur exacte s'affiche en cas d'échec.
+     */
+    protected function getHeaderActions(): array
+    {
+        return [
+            Action::make('testEmail')
+                ->label('Envoyer un email de test')
+                ->icon(Heroicon::OutlinedEnvelope)
+                ->color('gray')
+                ->action('sendTestEmail'),
+        ];
+    }
+
+    public function sendTestEmail(): void
+    {
+        $admin = config('mail.from.address');
+
+        if (empty($admin)) {
+            Notification::make()
+                ->title('Adresse admin manquante')
+                ->body('MAIL_FROM_ADDRESS n\'est pas configurée sur le serveur.')
+                ->danger()
+                ->send();
+
+            return;
+        }
+
+        try {
+            Mail::raw(
+                "Ceci est un email de test envoyé depuis le back-office du portfolio.\n\n"
+                . "Si vous le recevez, la configuration SMTP fonctionne : les notifications "
+                . "de contact, d'inscription newsletter et de publication d'article seront bien livrées.",
+                fn ($mail) => $mail->to($admin)->subject('✅ Test email — Portfolio')
+            );
+
+            Notification::make()
+                ->title('Email de test envoyé')
+                ->body("Vérifiez la boîte {$admin} (pensez aux spams).")
+                ->success()
+                ->send();
+        } catch (\Throwable $e) {
+            Notification::make()
+                ->title('Échec de l\'envoi')
+                ->body('Erreur SMTP : ' . $e->getMessage())
+                ->danger()
+                ->persistent()
+                ->send();
+        }
     }
 }
