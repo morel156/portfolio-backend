@@ -573,8 +573,8 @@ class ManageSiteSettings extends Page implements HasForms
 
     /**
      * Bouton de diagnostic : envoie un email de test SYNCHRONE à l'adresse
-     * admin (MAIL_FROM_ADDRESS). Permet de vérifier en un clic que le SMTP
-     * fonctionne en production — l'erreur exacte s'affiche en cas d'échec.
+     * admin (MAIL_FROM_ADDRESS). Permet de vérifier en un clic que l'envoi
+     * d'email fonctionne en production — l'erreur exacte s'affiche en cas d'échec.
      */
     protected function getHeaderActions(): array
     {
@@ -604,7 +604,7 @@ class ManageSiteSettings extends Page implements HasForms
         try {
             Mail::raw(
                 "Ceci est un email de test envoyé depuis le back-office du portfolio.\n\n"
-                . "Si vous le recevez, la configuration SMTP fonctionne : les notifications "
+                . "Si vous le recevez, la configuration d'envoi d'email fonctionne : les notifications "
                 . "de contact, d'inscription newsletter et de publication d'article seront bien livrées.",
                 fn ($mail) => $mail->to($admin)->subject('✅ Test email — Portfolio')
             );
@@ -617,7 +617,7 @@ class ManageSiteSettings extends Page implements HasForms
         } catch (\Throwable $e) {
             Notification::make()
                 ->title('Échec de l\'envoi')
-                ->body('Erreur SMTP : ' . $e->getMessage())
+                ->body('Erreur d\'envoi : ' . $e->getMessage())
                 ->danger()
                 ->persistent()
                 ->send();
