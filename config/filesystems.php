@@ -33,7 +33,10 @@ return [
         'local' => [
             'driver' => 'local',
             'root' => storage_path('app/private'),
-            'serve' => true,
+            // false : sinon Laravel enregistre sa propre route storage/{path}
+            // (disque privé) qui écrase notre route de secours médias
+            // définie dans routes/web.php (voir MediaVault).
+            'serve' => false,
             'throw' => false,
             'report' => false,
         ],

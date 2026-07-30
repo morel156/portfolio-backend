@@ -22,6 +22,12 @@ return Application::configure(basePath: dirname(__DIR__))
             // Handle CORS
             \Illuminate\Http\Middleware\HandleCors::class,
         ]);
+
+        // Copie en base les uploads de l'admin après chaque écriture :
+        // le disque de Render est éphémère, la base Neon est durable.
+        $middleware->web(append: [
+            \App\Http\Middleware\PersistUploadedMedia::class,
+        ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         //
