@@ -24,7 +24,7 @@ class NewsletterOnPublishTest extends TestCase
             'confirmed' => true,
         ]);
 
-        // Créé directement publié → l'observer doit envoyer immédiatement.
+        // Créé directement publié → l'observer doit mettre en file immédiatement.
         $post = BlogPost::create([
             'title' => 'Mon nouvel article',
             'slug' => 'mon-nouvel-article',
@@ -34,12 +34,12 @@ class NewsletterOnPublishTest extends TestCase
             'published' => true,
         ]);
 
-        Mail::assertSent(NewBlogPostMail::class, 1);
+        Mail::assertQueued(NewBlogPostMail::class, 1);
 
         // notified_at est renseigné → pas de renvoi au prochain enregistrement.
         $this->assertNotNull($post->fresh()->notified_at);
 
         $post->update(['title' => 'Titre modifié']);
-        Mail::assertSent(NewBlogPostMail::class, 1); // toujours 1, pas de doublon
+        Mail::assertQueued(NewBlogPostMail::class, 1); // toujours 1, pas de doublon
     }
 }
