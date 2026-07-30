@@ -21,8 +21,12 @@ class BlogPostObserver
     }
 
     /**
-     * Send the "new article" announcement once a post becomes published,
+     * Queue the "new article" announcement once a post becomes published,
      * exactly once (guarded by the notified_at column).
+     *
+     * Les emails sont mis en FILE (queue database) et envoyés par le worker
+     * du conteneur : l'enregistrement dans l'admin reste instantané, même
+     * avec beaucoup d'abonnés, et un envoi qui échoue est réessayé (3×).
      */
     protected function notifySubscribers(BlogPost $post): void
     {
@@ -31,33 +35,26 @@ class BlogPostObserver
         }
 
         $subscribers = Subscriber::active()->get();
+
+        // Marqué AVANT la mise en file : garantit qu'aucun ré-enregistrement
+        // de l'article ne re-spamme jamais toute la liste.
+        $post->forceFill(['notified_at' => now()])->saveQuietly();
+
         if ($subscribers->isEmpty()) {
-            $post->forceFill(['notified_at' => now()])->saveQuietly();
             return;
         }
 
-        // Envoi IMMÉDIAT (sendNow force l'envoi synchrone même si le Mailable est
-        // ShouldQueue) — pas besoin de worker queue:work en arrière-plan.
-        // On laisse de la marge de temps pour l'envoi en série.
-        if (function_exists('set_time_limit')) {
-            @set_time_limit(0);
-        }
-
-        $sent = 0;
+        $queued = 0;
         foreach ($subscribers as $subscriber) {
             try {
-                Mail::to($subscriber->email)->sendNow(new NewBlogPostMail($post, $subscriber));
-                $sent++;
+                Mail::to($subscriber->email)->queue(new NewBlogPostMail($post, $subscriber));
+                $queued++;
             } catch (\Throwable $e) {
                 // Un abonné qui échoue ne bloque pas les autres.
-                Log::error("Newsletter: échec envoi à {$subscriber->email} : " . $e->getMessage());
+                Log::error("Newsletter: échec de mise en file pour {$subscriber->email} : " . $e->getMessage());
             }
         }
 
-        // Marque comme notifié dès qu'au moins un envoi a réussi (évite les
-        // renvois en boucle à chaque ré-enregistrement de l'article).
-        if ($sent > 0) {
-            $post->forceFill(['notified_at' => now()])->saveQuietly();
-        }
+        Log::info("Newsletter: {$queued} email(s) mis en file pour « {$post->title} ».");
     }
 }

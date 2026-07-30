@@ -2,9 +2,11 @@
 
 namespace App\Http\Controllers;
 
+use App\Mail\NewSubscriberMail;
 use App\Models\Subscriber;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Str;
 
 class NewsletterController extends Controller
@@ -39,12 +41,34 @@ class NewsletterController extends Controller
                 'unsubscribed_at' => null, // réactive un ancien désabonné
             ])->save();
 
+            // Notifie l'admin par email — mis en FILE (queue database) : la réponse
+            // reste instantanée, le worker envoie l'email en arrière-plan.
+            $this->notifyAdmin($email);
+
             return response()->json(['message' => 'Merci ! Vous êtes bien inscrit à la newsletter.'], 201);
         } catch (\Illuminate\Validation\ValidationException $e) {
             return response()->json(['errors' => $e->errors()], 422);
         } catch (\Exception $e) {
             Log::error('Newsletter subscribe error: ' . $e->getMessage());
             return response()->json(['error' => 'Une erreur est survenue, réessayez.'], 500);
+        }
+    }
+
+    /**
+     * Met en file l'email « nouvel abonné » envoyé à l'admin.
+     * Toute erreur est capturée : l'inscription reste enregistrée quoi qu'il arrive.
+     */
+    protected function notifyAdmin(string $subscriberEmail): void
+    {
+        $admin = config('mail.from.address');
+        if (empty($admin)) {
+            return;
+        }
+
+        try {
+            Mail::to($admin)->queue(new NewSubscriberMail($subscriberEmail));
+        } catch (\Throwable $e) {
+            Log::warning('Newsletter notif email failed: ' . $e->getMessage());
         }
     }
 

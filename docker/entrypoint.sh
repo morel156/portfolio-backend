@@ -25,5 +25,21 @@ echo "→ Mise en cache config/routes"
 php artisan config:cache || true
 php artisan route:cache || true
 
+# ─────────────────────────────────────────────────────────────────────────
+# Worker de file d'attente (emails contact / newsletter / nouvel article).
+# Render free ne permet pas de service worker séparé → on le lance en
+# arrière-plan DANS ce conteneur. Les jobs sont stockés dans la base Neon :
+# si le conteneur s'endort, ils sont traités au prochain réveil.
+# La boucle relance le worker s'il s'arrête (--max-time le recycle chaque
+# heure pour éviter les fuites mémoire).
+# ─────────────────────────────────────────────────────────────────────────
+echo "→ Worker de file (emails) en arrière-plan"
+(
+  while :; do
+    php artisan queue:work database --sleep=3 --tries=3 --timeout=120 --max-time=3600 || true
+    sleep 2
+  done
+) &
+
 echo "→ Serveur en écoute sur 0.0.0.0:${PORT:-10000}"
 exec php artisan serve --host 0.0.0.0 --port "${PORT:-10000}"
