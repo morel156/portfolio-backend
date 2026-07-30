@@ -13,6 +13,11 @@ php artisan storage:link || true
 echo "→ Migrations de la base"
 php artisan migrate --force
 
+# Le disque de Render est éphémère : on réécrit sur disque les uploads
+# (images d'articles/projets, CV…) sauvegardés dans la base Neon.
+echo "→ Restauration des médias uploadés depuis la base"
+php artisan media:restore || true
+
 echo "→ Seeders (non destructifs — préservent tes éditions admin)"
 php artisan db:seed --class=HomeSectionsSeeder --force || true
 php artisan db:seed --class=PageSectionsSeeder --force || true
