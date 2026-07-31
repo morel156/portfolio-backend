@@ -1,58 +1,101 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Portfolio Backend
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+API REST (Laravel) qui alimente en contenu un site portfolio, avec un panneau d'administration intégré pour tout gérer sans toucher au code.
 
-## About Laravel
+## À quoi ça sert
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+Ce projet n'est pas un site en lui-même : c'est le backend qui sert de source de vérité pour un site portfolio front-end séparé (consommé en JSON via `/api`). Il expose publiquement :
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+- **`GET /api/settings`** — contenu éditable du site (H1 du hero, menu, coordonnées de contact, réseaux sociaux, SEO...)
+- **`GET /api/projects`**, **`GET /api/projects/{slug}`** — projets du portfolio
+- **`GET /api/skills`**, **`GET /api/skills/{category}`** — compétences, filtrables par catégorie
+- **`GET /api/blog`**, **`GET /api/blog/{slug}`**, **`GET /api/blog/category/{category}`** — articles de blog
+- **`GET /api/experiences`** — expériences professionnelles
+- **`GET /api/formations`** — parcours de formation
+- **`GET /api/testimonials`** — témoignages
+- **`GET /api/services`** — services proposés
+- **`POST /api/contact`** — formulaire de contact (honeypot anti-bot, limité à 5 requêtes/min, notifie l'admin par e-mail en file d'attente)
+- **`POST /api/newsletter`** — inscription newsletter (limitée à 5 requêtes/min)
+- **`POST /api/track`** — traçage de visiteurs (limité à 60 requêtes/min)
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+Une route web (`/newsletter/unsubscribe/{token}`) gère le désabonnement en un clic depuis les e-mails envoyés. Une autre (`/storage/{path}`) sert de filet de sécurité : si un média uploadé a disparu du disque (hébergeurs à disque éphémère, effacé à chaque redéploiement), il est resservi depuis une copie stockée en base (`MediaBlob`) et réécrit sur disque au passage.
 
-## Learning Laravel
+### Administration (Filament)
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+Toute la gestion de contenu passe par un back-office [Filament 4](https://filamentphp.com/) (accessible sous `/admin` par défaut) : ressources CRUD pour les projets, compétences, articles de blog, expériences, formations, témoignages, services, messages de contact, réglages du site, abonnés à la newsletter et visiteurs — plus des widgets de statistiques (nombre de visites, graphique de fréquentation).
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+## Stack technique
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+- **PHP** 8.3+
+- **Laravel** 13
+- **Filament** 4 (panneau d'administration)
+- **SQLite** par défaut en local (configurable en MySQL/PostgreSQL via `.env`)
+- File d'attente base de données (`QUEUE_CONNECTION=database`) pour l'envoi asynchrone des e-mails
+- Envoi d'e-mails via [Brevo](https://www.brevo.com) en production (le SMTP sortant classique est souvent bloqué chez les hébergeurs comme Render)
+- Vite pour la compilation des assets du panneau d'admin
 
-## Agentic Development
+## Installation en local
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+Prérequis : PHP 8.3+, Composer, Node.js/npm.
 
 ```bash
-composer require laravel/boost --dev
+# 1. Cloner et installer les dépendances
+git clone https://github.com/morel156/portfolio-backend.git
+cd portfolio-backend
+composer install
+npm install
 
-php artisan boost:install
+# 2. Configurer l'environnement
+cp .env.example .env
+php artisan key:generate
+
+# 3. Base de données (SQLite par défaut)
+touch database/database.sqlite
+php artisan migrate
+
+# 4. Compiler les assets
+npm run build
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+Le projet fournit aussi un script Composer tout-en-un qui enchaîne ces étapes :
 
-## Contributing
+```bash
+composer run setup
+```
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+### Lancer le serveur de développement
 
-## Code of Conduct
+```bash
+composer run dev
+```
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+Cette commande démarre en parallèle le serveur PHP (`php artisan serve`), le worker de file d'attente (`php artisan queue:listen`), les logs en direct (`php artisan pail`) et Vite (`npm run dev`).
 
-## Security Vulnerabilities
+Sans le script Composer, il est possible de lancer chaque brique séparément :
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+```bash
+php artisan serve          # serveur HTTP
+php artisan queue:listen   # traitement des e-mails en file
+npm run dev                # assets front (panneau admin)
+```
 
-## License
+### Variables d'environnement notables
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+- `MAIL_MAILER` — `log` en local, `brevo` en production (nécessite `BREVO_API_KEY` et un expéditeur `MAIL_FROM_ADDRESS` vérifié dans Brevo)
+- `DB_CONNECTION` — `sqlite` par défaut, adaptable en MySQL/PostgreSQL
+- CORS (`config/cors.php`) : origines autorisées en local (`localhost`, `127.0.0.1`, réseau local) — à restreindre au domaine exact du site en production
+
+### Tests
+
+```bash
+composer run test
+```
+
+## Structure notable
+
+- `app/Models` — `Project`, `Skill`, `BlogPost`, `Experience`, `Formation`, `Testimonial`, `Service`, `Contact`, `Setting`, `Subscriber`, `Visitor`, `MediaBlob`
+- `app/Http/Controllers` — contrôleurs API publics (un par ressource ci-dessus)
+- `app/Filament/Resources` — ressources d'administration correspondantes
+- `routes/api.php` — routes publiques de l'API
+- `routes/web.php` — désabonnement newsletter et filet de sécurité pour les médias
+- `database/migrations` — schéma des tables (projets, compétences, blog, contacts, réglages, visiteurs, abonnés, blobs média...)
