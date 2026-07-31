@@ -18,7 +18,7 @@ jobs:
     steps:
       - name: Ping /up
         run: |
-          status=$(curl -s -o /dev/null -w "%{http_code}" --max-time 30 https://portfolio-backend-mt3f.onrender.com/up)
+          status=$(curl -s -o /dev/null -w "%{http_code}" --max-time 60 https://portfolio-backend-mt3f.onrender.com/up)
           echo "Réponse : $status"
           if [ "$status" -lt 200 ] || [ "$status" -ge 400 ]; then
             echo "::warning::Le backend a répondu avec le code $status"
