@@ -1,0 +1,25 @@
+name: Keep Render backend awake
+
+# Le plan gratuit Render met le service en veille après 15 min d'inactivité ;
+# le réveil à froid prend ensuite 20-50s, ce que voit le premier visiteur du
+# portfolio. Ce ping régulier empêche la veille.
+#
+# GitHub n'exécute pas toujours un cron à la seconde près (délai possible en
+# cas de forte charge sur l'infra Actions) — 10 minutes reste sous les 15
+# minutes de la fenêtre d'inactivité Render avec de la marge.
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch: {}
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping /up
+        run: |
+          status=$(curl -s -o /dev/null -w "%{http_code}" --max-time 30 https://portfolio-backend-mt3f.onrender.com/up)
+          echo "Réponse : $status"
+          if [ "$status" -lt 200 ] || [ "$status" -ge 400 ]; then
+            echo "::warning::Le backend a répondu avec le code $status"
+          fi
