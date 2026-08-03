@@ -1,25 +1,36 @@
 name: Keep Render backend awake
 
-# Le plan gratuit Render met le service en veille après 15 min d'inactivité ;
-# le réveil à froid prend ensuite 20-50s, ce que voit le premier visiteur du
-# portfolio. Ce ping régulier empêche la veille.
-#
-# GitHub n'exécute pas toujours un cron à la seconde près (délai possible en
-# cas de forte charge sur l'infra Actions) — 10 minutes reste sous les 15
-# minutes de la fenêtre d'inactivité Render avec de la marge.
+# Le plan gratuit Render met le service en veille après 15 min d'inactivité.
+# Deux réalités observées (runs de juillet-août 2026) :
+#   1. GitHub exécute les crons « au mieux » : retards constatés de 1 h à 3 h 30
+#      aux heures de charge — le service PEUT donc être endormi quand le ping
+#      part, et son réveil à froid dépasse parfois 60 s.
+#   2. L'ancien ping (curl --max-time 60, sans retry, shell -e) échouait sur
+#      timeout (exit 28) → job en échec → e-mails de notification inutiles.
+# Ce ping réessaie donc jusqu'à ~8 min : chaque tentative relance le réveil,
+# et le job n'échoue (donc n'envoie un e-mail) que si le service est
+# réellement injoignable — un vrai incident, pas un réveil lent.
 on:
   schedule:
-    - cron: "*/10 * * * *"
+    - cron: "4,14,24,34,44,54 * * * *" # toutes les 10 min, minutes décalées (moins de congestion qu'à :00/:10)
   workflow_dispatch: {}
 
 jobs:
   ping:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
-      - name: Ping /up
+      - name: Ping /up (réveil avec retries)
         run: |
-          status=$(curl -s -o /dev/null -w "%{http_code}" --max-time 60 https://portfolio-backend-mt3f.onrender.com/up)
-          echo "Réponse : $status"
-          if [ "$status" -lt 200 ] || [ "$status" -ge 400 ]; then
-            echo "::warning::Le backend a répondu avec le code $status"
-          fi
+          url="https://portfolio-backend-mt3f.onrender.com/up"
+          status="000"
+          for tentative in 1 2 3 4 5 6; do
+            status=$(curl -s -o /dev/null -w "%{http_code}" --max-time 75 "$url" || echo "000")
+            echo "Tentative $tentative : $status"
+            case "$status" in
+              2*|3*) echo "Backend éveillé." ; exit 0 ;;
+            esac
+            sleep 15
+          done
+          echo "::error::Backend injoignable après 6 tentatives (dernier code : $status)"
+          exit 1
